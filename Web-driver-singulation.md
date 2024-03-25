@@ -1,9 +1,9 @@
 **_using module by make function which searches for the driver if it with null_**
   - checking if the drive is null
     - give the driver a null value at first to make the first run to initialize  the drive 
-      ```
+```
         private static AppiumDriver driver = null;
-        ```
+```
         - give static to make it easy to access 
      -then start the driver and build the appium server using 
         ```
