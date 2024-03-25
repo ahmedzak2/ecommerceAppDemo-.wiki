@@ -23,10 +23,34 @@ public void setupExtentReport() throws IOException {
         sparkReporter.config().setReportName("regression package ");
          sparkReporter = new ExtentSparkReporter("extentReports.html");
        // sparkReporter.loadConfig(new File("path/to/extent-config.xml"));
+          driver = DriverManager.getDriver();
 
     }
  ```
 
+1: it is used before calling the driver  by initiating an instance of the extent report  to make it start recording test cases 
+2: Create instance ExtentSparkReporter  to make configuration of extent report  as 
+   - set document title 
+   - set Report Name 
+   -  set the theme and colour of the report 
+    
+
+### I use in this project dependency which initiates the extent report automatic  by ##
+1: create file extent-config.xml   which have 
+  - set document title 
+   - set Report Name 
+   -  set the theme and colour of the report 
+ 2:extent.properties which has those 
+
+ ```
+extent.reporter.spark.start=true
+extent.reporter.spark.out=src/test/test-output/SparkReport/Spark.html
+extent.reporter.spark.config=src/test/resources/extent-config.xml
+screenshot.dir=test-output/screenshots/
+screenshot.rel.path=../screenshots/
+ ```
+
+it tells to spark report and path of output and path of config and path of output for screenshots
 
 
 ## After Function 
