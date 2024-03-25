@@ -12,8 +12,9 @@
          service.start();  all this to make Appium server start and make it save all the logs in the file which I gave it the path 
         ```
       - then using Appium utimator to give instructions about the device (physical or  simulator ) specification as 
+      
        ```
-        -UiAutomator2Options options = new UiAutomator2Options();
+         -UiAutomator2Options options = new UiAutomator2Options();
                 options.setDeviceName("sdk_gphone64_x86_64");
                 options.setPlatformName("Android");
                 options.setPlatformVersion("14");
