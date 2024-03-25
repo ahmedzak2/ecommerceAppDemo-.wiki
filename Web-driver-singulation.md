@@ -42,10 +42,11 @@
  driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 ```
 
-              -using this line of code to initialize the driver  ( android or Ios driver depending on  type of operation system in mobile ) 
+             
+ -using this line of code to initialize the driver  ( android or Ios driver depending on  type of operation system in mobile ) 
               
-                - you can use the appium driver  but some function is specified for Andriod operation or IOS operation
-                  -If the driver is initialized it will return the drive  
+   - you can use the appium driver  but some function is specified for Andriod operation or IOS operation
+   -If the driver is initialized it will return the drive  
 
    - Then in hook handler make function step to run before any test cases to make it initialize the driver 
 
