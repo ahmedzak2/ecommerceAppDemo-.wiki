@@ -5,9 +5,8 @@
         private static AppiumDriver driver = null;
 ```
 
-
-        - give static to make it easy to access 
-     -then start the driver and build the appium server using
+ - give static to make it easy to access 
+ -then start the driver and build the appium server using
 
 ```
          AppiumServiceBuilder builder = new AppiumServiceBuilder().withLogFile(logFile); // Direct server logs to the specified file
@@ -36,14 +35,17 @@
           - the path of the app to install on mobile if you have the package as APK  for Android 
             - you can install the app from Google Play or App Store  but it will add more steps to open store  ( login with your account ) 
               - then install it  on a mobile 
+
             
 ```
                 driver = new AndroidDriver(service.getUrl(), options);
                 driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 ```
-               using this line of code to initialize the driver  ( android or Ios driver depending on  type of operation system in mobile ) 
+
+              -using this line of code to initialize the driver  ( android or Ios driver depending on  type of operation system in mobile ) 
+              
                 - you can use the appium driver  but some function is specified for Andriod operation or IOS operation
-     -If the driver is initialized it will return the drive  
+                  -If the driver is initialized it will return the drive  
 
    - Then in hook handler make function step to run before any test cases to make it initialize the driver 
 
