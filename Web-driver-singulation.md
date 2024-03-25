@@ -28,18 +28,18 @@
 ```
        
 
-   As above it gives all the specifications about mobile as in 
-          - device name
-          - type  of os ( Andriod & IOS)
-          - version  of operation system as ( android 14)
-          - the path of the app to install on mobile if you have the package as APK  for Android 
-            - you can install the app from Google Play or App Store  but it will add more steps to open store  ( login with your account ) 
-              - then install it  on a mobile 
+  -As above it gives all the specifications about mobile as in 
+   - device name
+   - type  of os ( Andriod & IOS)
+   - version  of operation system as ( android 14)
+   - the path of the app to install on mobile if you have the package as APK  for Android 
+   - you can install the app from Google Play or App Store  but it will add more steps to open store  ( login with your account ) 
+               then install it  on a mobile 
 
             
 ```
-                driver = new AndroidDriver(service.getUrl(), options);
-                driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+ driver = new AndroidDriver(service.getUrl(), options);
+ driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 ```
 
               -using this line of code to initialize the driver  ( android or Ios driver depending on  type of operation system in mobile ) 
