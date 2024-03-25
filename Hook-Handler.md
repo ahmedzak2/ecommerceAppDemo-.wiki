@@ -40,7 +40,8 @@ public void setupExtentReport() throws IOException {
   - set document title 
    - set Report Name 
    -  set the theme and colour of the report 
- 2:extent.properties which has those 
+
+ 2: extent.properties which has those 
 
  ```
 extent.reporter.spark.start=true
