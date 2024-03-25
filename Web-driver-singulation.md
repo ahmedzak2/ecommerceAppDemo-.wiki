@@ -8,6 +8,7 @@
         - service = AppiumDriverLocalService.buildService(builder);
         - service.start();  all this to make Appium server start and make it save all the logs in file which I gave it the path 
      - then using Appium utimator to give instructions about the device (physical or  simulator ) specification as 
+       ```
         -UiAutomator2Options options = new UiAutomator2Options();
                 options.setDeviceName("sdk_gphone64_x86_64");
                 options.setPlatformName("Android");
@@ -15,5 +16,5 @@
                 options.setAutomationName("UiAutomator2");
                 options.setApp("D:\\TESTING\\appium\\AppiumFrameworkDesign\\mobileAppFormZero\\src\\test\\java\\AppPacakage\\Android 
                 MyDemoAppRN.1.3.0.build-244.apk");
-
+          ```
 
