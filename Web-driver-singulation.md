@@ -10,7 +10,7 @@
          AppiumServiceBuilder builder = new AppiumServiceBuilder().withLogFile(logFile); // Direct server logs to the specified file
          service = AppiumDriverLocalService.buildService(builder);
          service.start();  all this to make Appium server start and make it save all the logs in the file which I gave it the path 
-        ```
+       ```
       - then using Appium utimator to give instructions about the device (physical or  simulator ) specification as 
       
        ```
