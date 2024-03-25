@@ -1,4 +1,4 @@
 Welcome to the ecommerceAppDemo- wiki!
 # Appium project 
 ## Using Web driver singleton  ()
-[[ Web driver singulation | Driver singulation]]
+[[Driver singulation | Web driver singulation  ]]
