@@ -43,7 +43,7 @@
 ```
 
              
- -using this line of code to initialize the driver  ( android or Ios driver depending on  type of operation system in mobile ) 
+ - using this line of code to initialize the driver  ( android or Ios driver depending on  type of operation system in mobile ) 
               
    - you can use the appium driver  but some function is specified for Andriod operation or IOS operation
    -If the driver is initialized it will return the drive  
