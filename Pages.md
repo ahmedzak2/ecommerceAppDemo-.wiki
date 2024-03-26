@@ -65,7 +65,8 @@ public void verticalScroll() {
 
 1: the first one 
    - is to scroll vertically by calculating the width and height of the screen starting from a specific point and then scrolling to specific % 
-2 : The second one 
-    - it use the first one and make it scroll  at least one time till it find the element which I passed it to method 
+
+2: The second one 
+   - it uses the first one and makes it scroll  at least one time till it finds the element which I passed to the method 
 
  
