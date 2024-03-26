@@ -50,3 +50,17 @@
 
    - Then in hook handler make function step to run before any test cases to make it initialize the driver 
 
+```
+  public static void closeDriver() {
+        if (driver != null) {
+            logger.info("Closing Appium driver");
+            driver.quit();
+            driver = null;
+        }
+        if (service != null) {
+            logger.info("Stopping Appium service");
+            service.stop();
+        }
+    }
+```
+**This function is used to close the driver then close the Appium server 
