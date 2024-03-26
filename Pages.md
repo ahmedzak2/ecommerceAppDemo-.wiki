@@ -86,4 +86,4 @@ public void verticalScroll() {
 
     }
 ```
-**This method is used to scroll down using bounds I give it to the function using java script 
+**This method is used to scroll down using bounds I give it to the function using java script** 
