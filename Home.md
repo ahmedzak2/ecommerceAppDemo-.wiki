@@ -6,3 +6,5 @@ Welcome to the ecommerceAppDemo- wiki!
 [[Hook Handler]]
 
 [[Config Properties files]]
+
+[[Pages]]
