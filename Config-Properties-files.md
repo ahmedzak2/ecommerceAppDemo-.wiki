@@ -41,3 +41,20 @@ private static final Map<String, ConfigReader> instances = new HashMap<>();
 
 ex.printStackTrace();: Prints the stack trace of the exception to standard error. This is a basic form of error handling, primarily useful for debugging.
 
+
+```
+    public static synchronized ConfigReader getInstance(String propertiesFilePath) {
+        // Use the properties file path as the key to store/retrieve instances
+        if (!instances.containsKey(propertiesFilePath)) {
+            instances.put(propertiesFilePath, new ConfigReader(propertiesFilePath));
+        }
+        return instances.get(propertiesFilePath);
+    }
+````
+
+1: This pattern ensures that for any given properties file path, only one ConfigReader instance is created and reused, providing a consistent point of access to the properties defined within that file. Let's break down how it works and discuss its implications:
+
+- The method is synchronized, which means that it locks on the class's monitor to prevent multiple threads from entering the method simultaneously. This is crucial for thread safety, ensuring that only one instance per properties file path is created, even in a multi-threaded environment.
+-  It first checks if an instance associated with the given propertiesFilePath already exists in the instances map. This map serves as a registry of instantiated ConfigReader objects
+- If there is no instance associated with the given file path, it creates a new ConfigReader instance using the private constructor and the provided file path and then stores this instance in the instance map
+- it returns the instance from the map, whether it was just created or already existed.
