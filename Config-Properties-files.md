@@ -58,3 +58,4 @@ ex.printStackTrace();: Prints the stack trace of the exception to standard error
 -  It first checks if an instance associated with the given propertiesFilePath already exists in the instances map. This map serves as a registry of instantiated ConfigReader objects
 - If there is no instance associated with the given file path, it creates a new ConfigReader instance using the private constructor and the provided file path and then stores this instance in the instance map
 - it returns the instance from the map, whether it was just created or already existed.
+
