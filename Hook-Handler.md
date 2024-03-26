@@ -97,4 +97,4 @@ and add the path of the destination  file then copy the screenshot in this file
         return fileContent;
     }
 ```
-**To make the file as 64 byte to make it easy to process
+**To make the file as 64 byte to make it easy to process**
