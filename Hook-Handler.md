@@ -68,6 +68,7 @@ it tells to spark report and path of output and path of config and path of outpu
  ```
 
  It uses this function to take screenshots in case the scenario failed in the extent report 
+## How to take screen shot 
 
 ```
     public String takeScreenshot(AppiumDriver driver, String screenshotName) {
@@ -79,8 +80,21 @@ it tells to spark report and path of output and path of config and path of outpu
             return path;
         } catch (IOException e) {
             e.printStackTrace();
-            return "Failed to capture screenshot: " + e.getMessage();
+            return "Failed to capture a screenshot: " + e.getMessage();
         }
     }
 ```
 
+**This method is used to take screenshot by using driver & library to save the screenshot in File**
+
+and add the path of the destination  file then copy the screenshot in this file 
+
+```
+  public byte[] getByteScreenshot() throws IOException
+    {
+        File src = ((TakesScreenshot) DriverManager.getDriver()).getScreenshotAs(OutputType.FILE);
+        byte[] fileContent = FileUtils.readFileToByteArray(src);
+        return fileContent;
+    }
+```
+**To make the file as 64 byte to make it easy to process
