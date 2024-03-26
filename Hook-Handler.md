@@ -67,4 +67,20 @@ it tells to spark report and path of output and path of config and path of outpu
     }
  ```
 
- It uses this function to take screen shot in case the scenario failed in extent report 
+ It uses this function to take screenshots in case the scenario failed in the extent report 
+
+```
+    public String takeScreenshot(AppiumDriver driver, String screenshotName) {
+        File srcFile = ((TakesScreenshot)driver).getScreenshotAs(OutputType.FILE);
+        String path = System.getProperty("user.dir") + "/screenshots/" + screenshotName + ".png";
+        File destination = new File(path);
+        try {
+            FileUtils.copyFile(srcFile, destination);
+            return path;
+        } catch (IOException e) {
+            e.printStackTrace();
+            return "Failed to capture screenshot: " + e.getMessage();
+        }
+    }
+```
+
