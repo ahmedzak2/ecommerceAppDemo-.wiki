@@ -15,7 +15,7 @@ private static final Map<String, ConfigReader> instances = new HashMap<>();
     }
 ```
 
-** This is used to make**
+**This is used to make**
 1:Properties properties = new Properties();: Creates a new Properties object which will be used to load and store the properties from the specified file.
 
 2: try (InputStream input = new FileInputStream(propertiesFilePath)) {: This line initiates a try-with-resources block that ensures the InputStream is 
