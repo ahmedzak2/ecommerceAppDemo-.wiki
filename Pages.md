@@ -60,6 +60,33 @@ public void verticalScroll() {
             swipes++;
         }
     }
+
+   public void scrollToElements(By[] locators, int maxSwipes) {
+        int swipes = 0;
+        boolean elementFound = false;
+
+        // Loop until either an element is found or the max number of swipes is reached
+        while (!elementFound && swipes < maxSwipes) {
+            // Iterate through all locators to check if any element is displayed
+            for (By locator : locators) {
+                if (!driver.findElements(locator).isEmpty() && driver.findElement(locator).isDisplayed()) {
+                    elementFound = true;
+                    break; // Exit the for-loop if an element is found
+                }
+            }
+
+            if (!elementFound) {
+                verticalScroll(); // Scroll if no element was found
+                swipes++;
+            }
+        }
+
+        if (!elementFound) {
+            System.out.println("None of the elements were found after " + maxSwipes + " swipes.");
+        }
+    }
+
+
 ```
 **Those 2 functions are used to scroll**
 
@@ -69,6 +96,7 @@ public void verticalScroll() {
 2: The second one 
    - it uses the first one and makes it scroll  at least one time till it finds the element which I passed to the method 
 
+3: The third one is the same as the second one but it uses more than one locator to find one element 
  
 ```
  public void verticalScrollAdjusted() {
@@ -86,4 +114,39 @@ public void verticalScroll() {
 
     }
 ```
-**This method is used to scroll down using bounds I give it to the function using java script** 
+**This method is used to scroll down using bounds I give it to the function using javascript** 
+
+
+
+```
+public void clickFirstAvailableElement(By[] locators) {
+        for (By locator : locators) {
+            List<WebElement> elements = driver.findElements(locator);
+            for (WebElement element : elements) {
+                if (element.isDisplayed() && element.isEnabled()) {
+                    element.click();
+                    return; // exit after the first successful click
+                }
+            }
+        }
+        throw new NoSuchElementException("No clickable element found using provided locators.");
+    }
+
+    public void pressFirstAvailableElement(By[] locators) {
+        for (By locator : locators) {
+            List<WebElement> elements = driver.findElements(locator);
+            for (WebElement element : elements) {
+                if (element.isDisplayed() && element.isEnabled()) {
+                    // Create a new TouchAction object
+                    TouchAction touchAction = new TouchAction((PerformsTouchActions) driver);
+                    // Perform press action on the element
+                    touchAction.press(ElementOption.element(element)).release().perform();
+                    return; // Exit after the first successful press
+                }
+            }
+        }
+        throw new NoSuchElementException("No pressable element found using provided locators.");
+    }
+
+```
+**These two method are using  to get locators then find the first element which comes back then press/click on it ( the locators return more than one element)** 
