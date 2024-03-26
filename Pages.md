@@ -70,3 +70,20 @@ public void verticalScroll() {
    - it uses the first one and makes it scroll  at least one time till it finds the element which I passed to the method 
 
  
+```
+ public void verticalScrollAdjusted() {
+        boolean canScrollMore = false;
+        try {
+            canScrollMore = (Boolean) ((JavascriptExecutor) driver).executeScript("mobile: scrollGesture", ImmutableMap.of(
+                    "left", 904, "top", 1031, "width", 300, "height", 400, // Adjusted width and height based on left+width and top+height
+                    "direction", "down",
+                    "percent", 7.0
+            ));
+            System.out.println("Can scroll more? " + canScrollMore);
+        } catch (Exception e) {
+            System.err.println("Scroll gesture failed: " + e.getMessage());
+        }
+
+    }
+```
+**This method is used to scroll down using bounds I give it to the function using java script 
